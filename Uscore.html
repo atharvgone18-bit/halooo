@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#ffe6e6;
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    text-align:center;
+}
+
+#login-screen{
+    position:fixed;
+    inset:0;
+    background:#ffe6e6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.login-box{
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    max-width:400px;
+    width:80%;
+}
+
+input{
+    padding:12px;
+    margin:15px 0;
+    border:2px solid #ffccd5;
+    border-radius:10px;
+    width:70%;
+    font-size:1.1em;
+    text-align:center;
+}
+
+.error-msg{
+    color:#ff4d6d;
+    font-weight:bold;
+    display:none;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    max-width:600px;
+    width:90%;
+}
+
+.hidden{display:none}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#yesBtn,.login-btn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:#e9ecef;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>🔒 Love Lock</h1>
+    <p>Enter The Day You Abducted Me:</p>
+    <input id="passwordInput" placeholder="DD-MM-YY">
+    <br>
+    <button class="login-btn" onclick="checkPassword()">Unlock ❤️</button>
+    <p id="errorMsg" class="error-msg">Wrong date! Try again (29-01-25)</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-content" class="container hidden">
+
+<div id="question-section">
+  <h1 id="mainTitle">Miss Koyel Nandi, will you be my Valentine?</h1>
+  <p id="mainText">You are mine forever ❤️</p>
+
+  <button id="yesBtn">YES ❤️</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="success-section" class="hidden">
+  <h1>hehehehe mujhe pata tha 💖</h1>
+  <p>I Loveeeee uuuuuu Momotarooo 😘</p>
+</div>
+
+</div>
+
+<script>
+const loginScreen = document.getElementById("login-screen");
+const mainContent = document.getElementById("main-content");
+const passwordInput = document.getElementById("passwordInput");
+const errorMsg = document.getElementById("errorMsg");
+
+const questionSection = document.getElementById("question-section");
+const successSection = document.getElementById("success-section");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+function checkPassword(){
+    if(passwordInput.value.trim() === "29-01-25"){
+        loginScreen.style.display = "none";
+        mainContent.classList.remove("hidden");
+    } else {
+        errorMsg.style.display = "block";
+    }
+}
+
+passwordInput.addEventListener("keydown", e=>{
+    if(e.key === "Enter") checkPassword();
+});
+
+noBtn.onclick = () => {
+    noBtn.style.display = "none";
+    yesBtn.style.fontSize = "2em";
+};
+
+yesBtn.onclick = () => {
+    questionSection.classList.add("hidden");
+    successSection.classList.remove("hidden");
+};
+</script>
+
+</body>
+</html>
